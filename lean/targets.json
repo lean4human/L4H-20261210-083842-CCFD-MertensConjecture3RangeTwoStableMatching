@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-083842-CCFD-MertensConjecture3RangeTwoStableMatching",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $N\\ge 5$, take the labelled vertices $\\mathbb Z/N\\mathbb Z$ with an edge between two vertices exactly when their difference is $\\pm1$ or $\\pm2$ modulo $N$. Each vertex independently chooses a uniformly random strict ranking of its four neighbors. A matching uses only edges and may leave vertices unmatched. An edge outside the matching is a blocking pair if each endpoint is unmatched or strictly prefers the other endpoint to its assigned partner. A matching is stable if it has no blocking pair.\n\nLet $p_N$ be the probability that the profile admits a stable matching. Equivalently, $p_N$ is the number of successful profiles divided by $24^N$, with each successful profile counted once. Prove that there are real constants $q,c,C$ with $0<q<1$ and $c,C>0$ such that, for every integer $N\\ge 7$,\n$$\nc q^N \\le p_N \\le C q^N.\n$$",
+          "title": "Mertens’s Conjecture 3 for stable matchings on range-two cycles",
+          "value": "The bounds establish exponential decay with one common base for the solvability probability on both parities of the periodic range-two lattice."
+        },
+        "zh": {
+          "statement": "对每个整数 $N\\ge 5$，取带标号的顶点集 $\\mathbb Z/N\\mathbb Z$。两顶点之间有边，当且仅当它们的差在模 $N$ 下为 $\\pm1$ 或 $\\pm2$。每个顶点独立且等概率地选取其四个邻点的一种严格排序。匹配只使用图中的边，并允许顶点未匹配。对于一条未被选入匹配的边，如果从任一端点看，该端点要么未匹配，要么比起自己的匹配对象更偏好另一端点，那么这条边的两端构成阻塞对。没有阻塞对的匹配称为稳定匹配。\n\n令 $p_N$ 表示随机偏好配置存在稳定匹配的概率。等价地，$p_N$ 等于存在稳定匹配的偏好配置数除以 $24^N$，每种这样的配置只计一次。证明存在实常数 $q,c,C$，满足 $0<q<1$ 且 $c,C>0$，使得对每个整数 $N\\ge 7$ 都有\n$$\nc q^N \\le p_N \\le C q^N.\n$$",
+          "title": "Mertens 猜想 3 的范围二环形格点稳定匹配特例",
+          "value": "该双边界确立了周期范围二格点上稳定匹配存在概率的指数衰减，且奇偶环长共用一个指数底数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stephan Mertens"
+        ],
+        "locator": "arXiv:cond-mat/0509221v2, §3.2, printed and PDF p. 7, Conjecture 3, equation (15), at d=1 and r=2. Periodic boundary conditions and the Moore neighborhood are defined on pp. 6–7, equations (10)–(12). Figure 6 (p. 8) includes this case. Section 2, pp. 2–3, defines strict preferences, partial matchings and blocking pairs.",
+        "path": "README.md",
+        "prior_credit": "Mertens posed the grid conjecture and reported simulations for this specialization. The TrureTuring contributors proved the range-two cycle bound for all N ≥ 7 in D5.S3.Combinatorics.Graph.Roommates.GrowthTransfer.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "9f96a31820168ef6a05e1a348316b5492fa491bf",
+        "sha256": "9ce293102c1b2ff48b41775a9767c7aa5bb35bb7ff88ed0a7db020d2448cafa7"
+      },
+      "state": "preparing",
+      "target_digest": "6fc2156238a5b1bca087a960ad4eb44596c444a5859e910f7bdb0fff0d603c06"
+    }
+  }
 }
