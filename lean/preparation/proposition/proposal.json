@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $N\\ge 5$, take the labelled vertices $\\mathbb Z/N\\mathbb Z$ with an edge between two vertices exactly when their difference is $\\pm1$ or $\\pm2$ modulo $N$.",
+      "id": "periodic_graph",
+      "lean_fragment": "def MertensRangeTwo.offset (n : ℕ) : Fin 4 → Fin (n + 5) :=\n  ![⟨1, by omega⟩, ⟨2, by omega⟩, ⟨n + 4, by omega⟩, ⟨n + 3, by omega⟩]\n\n/-- Two vertices are adjacent when their cyclic displacement is a listed offset. -/\ndef MertensRangeTwo.adjacent (n : ℕ) (i j : Fin (n + 5)) : Prop :=\n  ∃ s, j = i + MertensRangeTwo.offset n s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each vertex independently chooses a uniformly random strict ranking of its four neighbors.",
+      "id": "independent_uniform_rankings",
+      "lean_fragment": "abbrev MertensRangeTwo.Profile (n : ℕ) := Fin (n + 5) → Equiv.Perm (Fin 4)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matching uses only edges and may leave vertices unmatched.",
+      "id": "partial_matching",
+      "lean_fragment": "abbrev MertensRangeTwo.Matching (n : ℕ) :=\n  {m : Equiv.Perm (Fin (n + 5)) // Function.Involutive m}\n\n/-- Lower ranks are preferred. Unmatched vertices compare against rank four. -/\nnoncomputable def MertensRangeTwo.rank {n : ℕ} (p : MertensRangeTwo.Profile n)\n    (i j : Fin (n + 5)) : ℕ :=\n  if h : ∃ s, j = i + MertensRangeTwo.offset n s then (p i (Classical.choose h)).val else 4\n\n/-- A profile succeeds if some allowed matching has no blocking pair. -/\ndef MertensRangeTwo.hasStableMatching {n : ℕ} (p : MertensRangeTwo.Profile n) : Prop :=\n  ∃ m : MertensRangeTwo.Matching n,\n    (∀ i, m.val i = i ∨ MertensRangeTwo.adjacent n i (m.val i)) ∧\n    ∀ i j, ¬ (MertensRangeTwo.adjacent n i j ∧ m.val i ≠ j ∧\n      MertensRangeTwo.rank p i j < MertensRangeTwo.rank p i (m.val i) ∧\n      MertensRangeTwo.rank p j i < MertensRangeTwo.rank p j (m.val j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An edge outside the matching is a blocking pair if each endpoint is unmatched or strictly prefers the other endpoint to its assigned partner. A matching is stable if it has no blocking pair.",
+      "id": "blocking_and_stability",
+      "lean_fragment": "noncomputable def MertensRangeTwo.rank {n : ℕ} (p : MertensRangeTwo.Profile n)\n    (i j : Fin (n + 5)) : ℕ :=\n  if h : ∃ s, j = i + MertensRangeTwo.offset n s then (p i (Classical.choose h)).val else 4\n\n/-- A profile succeeds if some allowed matching has no blocking pair. -/\ndef MertensRangeTwo.hasStableMatching {n : ℕ} (p : MertensRangeTwo.Profile n) : Prop :=\n  ∃ m : MertensRangeTwo.Matching n,\n    (∀ i, m.val i = i ∨ MertensRangeTwo.adjacent n i (m.val i)) ∧\n    ∀ i j, ¬ (MertensRangeTwo.adjacent n i j ∧ m.val i ≠ j ∧\n      MertensRangeTwo.rank p i j < MertensRangeTwo.rank p i (m.val i) ∧\n      MertensRangeTwo.rank p j i < MertensRangeTwo.rank p j (m.val j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p_N$ be the probability that the profile admits a stable matching. Equivalently, $p_N$ is the number of successful profiles divided by $24^N$, with each successful profile counted once.",
+      "id": "probability_of_existence",
+      "lean_fragment": "noncomputable def MertensRangeTwo.solutionProbability (n : ℕ) : ℝ := by\n  classical\n  exact (Fintype.card {p : MertensRangeTwo.Profile n // MertensRangeTwo.hasStableMatching p} : ℝ) /\n    Fintype.card (MertensRangeTwo.Profile n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The lattice has periodic boundary conditions and is labelled. The same $q,c,C$ apply to both odd and even $N$. The Lean parameter is $n=N-5$, so $n\\ge 2$ means $N\\ge 7$.",
+      "id": "size_parameter_and_parity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ q c C : ℝ, 0 < q ∧ q < 1 ∧ 0 < c ∧ 0 < C ∧\n    ∀ n : ℕ, 2 ≤ n →\n      c * q ^ (n + 5) ≤ MertensRangeTwo.solutionProbability n ∧\n      MertensRangeTwo.solutionProbability n ≤ C * q ^ (n + 5)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that there are real constants $q,c,C$ with $0<q<1$ and $c,C>0$ such that, for every integer $N\\ge 7$,\n$$\nc q^N \\le p_N \\le C q^N.\n$$",
+      "id": "common_base_exponential_bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ q c C : ℝ, 0 < q ∧ q < 1 ∧ 0 < c ∧ 0 < C ∧\n    ∀ n : ℕ, 2 ≤ n →\n      c * q ^ (n + 5) ≤ MertensRangeTwo.solutionProbability n ∧\n      MertensRangeTwo.solutionProbability n ≤ C * q ^ (n + 5)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9f96a31820168ef6a05e1a348316b5492fa491bf",
+  "reading": {
+    "en": {
+      "contribution": "A common exponential base bounds the solvability probability above and below on labelled range two rings of every size from seven onward. Both odd and even sizes are covered, and the matchings may leave agents single.",
+      "credit": "Stephan Mertens posed the periodic grid conjecture in his 2005 paper Random Stable Matchings. The GitHub contributor bocowgill explicitly asked for the range two ring case in Formal Conjectures issue 7849. The Formal Conjectures Authors encoded the model and open statement in pull request 7854. Trureturing contributors proved the bound for every ring of at least seven vertices.",
+      "motivation": "Mertens studied how the probability of a stable matching changes as a periodic lattice grows when each agent ranks nearby partners independently. The range two ring is a concrete case of his predicted exponential decay.",
+      "statement": "For each integer $N\\ge 5$, take the labelled vertices $\\mathbb Z/N\\mathbb Z$ with an edge between two vertices exactly when their difference is $\\pm1$ or $\\pm2$ modulo $N$. Each vertex independently chooses a uniformly random strict ranking of its four neighbors. A matching uses only edges and may leave vertices unmatched. An edge outside the matching is a blocking pair if each endpoint is unmatched or strictly prefers the other endpoint to its assigned partner. A matching is stable if it has no blocking pair.\n\nLet $p_N$ be the probability that the profile admits a stable matching. Equivalently, $p_N$ is the number of successful profiles divided by $24^N$, with each successful profile counted once. Prove that there are real constants $q,c,C$ with $0<q<1$ and $c,C>0$ such that, for every integer $N\\ge 7$,\n$$\nc q^N \\le p_N \\le C q^N.\n$$",
+      "title": "Mertens’s Conjecture 3 for stable matchings on range-two cycles"
+    },
+    "zh": {
+      "contribution": "从七个顶点起，同一个指数底数为带标号范围二环上的稳定匹配存在概率给出上下界，覆盖奇数和偶数环长。匹配允许留下未匹配的顶点。",
+      "credit": "施特凡·默滕斯在二零零五年的《Random Stable Matchings》中提出周期格点猜想。GitHub 用户 bocowgill 在 Formal Conjectures 的第 7849 号议题明确提出范围二环的特例。Formal Conjectures 作者在第 7854 号拉取请求中编码模型与开放命题。Trureturing 贡献者证明了至少七个顶点时的双边界。",
+      "motivation": "当每个参与者独立排序附近的可配对对象时，默滕斯研究了周期格点越大，稳定匹配的存在概率如何变化。范围二的环形格点是其指数衰减猜想的一个特例。",
+      "statement": "对每个整数 $N\\ge 5$，取带标号的顶点集 $\\mathbb Z/N\\mathbb Z$。两顶点之间有边，当且仅当它们的差在模 $N$ 下为 $\\pm1$ 或 $\\pm2$。每个顶点独立且等概率地选取其四个邻点的一种严格排序。匹配只使用图中的边，并允许顶点未匹配。对于一条未被选入匹配的边，如果从任一端点看，该端点要么未匹配，要么比起自己的匹配对象更偏好另一端点，那么这条边的两端构成阻塞对。没有阻塞对的匹配称为稳定匹配。\n\n令 $p_N$ 表示随机偏好配置存在稳定匹配的概率。等价地，$p_N$ 等于存在稳定匹配的偏好配置数除以 $24^N$，每种这样的配置只计一次。证明存在实常数 $q,c,C$，满足 $0<q<1$ 且 $c,C>0$，使得对每个整数 $N\\ge 7$ 都有\n$$\nc q^N \\le p_N \\le C q^N.\n$$",
+      "title": "Mertens 猜想 3 的范围二环形格点稳定匹配特例"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-083842-CCFD-MertensConjecture3RangeTwoStableMatching",
+  "review_scope": {
+    "boundary_cases": "Five vertices give the complete graph on five vertices. The estimate starts at seven vertices, and it covers the even size eight and every subsequent size as well.",
+    "correspondence": {
+      "conclusion": "For every required size, the probability lies between two positive multiples of a single exponential power whose exponent is the cycle size.",
+      "correspondence": "The Lean size is its natural argument plus five. Lower and upper inequalities in the Lean proposition have the probability on opposite sides and use the same base and cycle size.",
+      "definitions": "The four signed cyclic displacements encode acceptability. Each site assigns a permutation of the four ranks. An involution represents matched partners and singles, and the probability is the fraction of profiles that admit a stable partial matching.",
+      "hypotheses": "At least five sites give four distinct neighbours at each site. Uniform counting induces independent uniform site rankings. The estimate starts at seven sites and uses a real base strictly between zero and one and two positive real multipliers.",
+      "reviewer": "site-review-_5hMte50OOavBWAMqfR7PszWk7qPFO5drGvKbNaC8PA",
+      "scope": "The frozen statement applies to one dimensional range two periodic grids. The eventual bounds in the external question give the frozen cutoff by adjusting the two constants across the finite initial set of sizes with positive probability.",
+      "source_statement": "Conjecture Three in the second arXiv version of Random Stable Matchings uses Theta notation for a periodic grid. In one dimension and range two, the bounds in the frozen manuscript give the same asymptotic assertion as Formal Conjectures issue 7849."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the finite model locally. The fixed Trureturing theorem proves the same bound for its source probability, which the solution identifies with the frozen probability.",
+    "domains": "Vertices are labelled cyclic residues. Rankings and matchings are finite objects, the Lean size variable is natural, and the probability and bound constants are real.",
+    "nonvacuity": "Pair consecutive sites starting at the first site and let each paired site rank its partner first. At most one site is single, so any unchosen edge has a paired endpoint that rejects it. This gives positive success probability at every model size.",
+    "preparer": "site-publication-9f96a31820168ef6a05e1a348316b5492fa491bf",
+    "reviewer": "site-review-_5hMte50OOavBWAMqfR7PszWk7qPFO5drGvKbNaC8PA",
+    "source_sha256": "9ce293102c1b2ff48b41775a9767c7aa5bb35bb7ff88ed0a7db020d2448cafa7",
+    "target_digest": "6fc2156238a5b1bca087a960ad4eb44596c444a5859e910f7bdb0fff0d603c06"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stephan Mertens"
+    ],
+    "locator": "arXiv:cond-mat/0509221v2, §3.2, printed and PDF p. 7, Conjecture 3, equation (15), at d=1 and r=2. Periodic boundary conditions and the Moore neighborhood are defined on pp. 6–7, equations (10)–(12). Figure 6 (p. 8) includes this case. Section 2, pp. 2–3, defines strict preferences, partial matchings and blocking pairs.",
+    "path": "README.md",
+    "prior_credit": "Mertens posed the grid conjecture and reported simulations for this specialization. The TrureTuring contributors proved the range-two cycle bound for all N ≥ 7 in D5.S3.Combinatorics.Graph.Roommates.GrowthTransfer.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "9f96a31820168ef6a05e1a348316b5492fa491bf",
+    "sha256": "9ce293102c1b2ff48b41775a9767c7aa5bb35bb7ff88ed0a7db020d2448cafa7"
+  },
+  "source_digest": "9ce293102c1b2ff48b41775a9767c7aa5bb35bb7ff88ed0a7db020d2448cafa7",
+  "sources": {
+    "README.md": {
+      "sha256": "9ce293102c1b2ff48b41775a9767c7aa5bb35bb7ff88ed0a7db020d2448cafa7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Label the four cyclic offsets by their order in this vector. -/\ndef MertensRangeTwo.offset (n : ℕ) : Fin 4 → Fin (n + 5) :=\n  ![⟨1, by omega⟩, ⟨2, by omega⟩, ⟨n + 4, by omega⟩, ⟨n + 3, by omega⟩]\n\n/-- Two vertices are adjacent when their cyclic displacement is a listed offset. -/\ndef MertensRangeTwo.adjacent (n : ℕ) (i j : Fin (n + 5)) : Prop :=\n  ∃ s, j = i + MertensRangeTwo.offset n s\n\n/-- Each vertex assigns the four distinct ranks to its four neighbors. -/\nabbrev MertensRangeTwo.Profile (n : ℕ) := Fin (n + 5) → Equiv.Perm (Fin 4)\n\n/-- Fixed points of the partner permutation represent unmatched vertices. -/\nabbrev MertensRangeTwo.Matching (n : ℕ) :=\n  {m : Equiv.Perm (Fin (n + 5)) // Function.Involutive m}\n\n/-- Lower ranks are preferred. Unmatched vertices compare against rank four. -/\nnoncomputable def MertensRangeTwo.rank {n : ℕ} (p : MertensRangeTwo.Profile n)\n    (i j : Fin (n + 5)) : ℕ :=\n  if h : ∃ s, j = i + MertensRangeTwo.offset n s then (p i (Classical.choose h)).val else 4\n\n/-- A profile succeeds if some allowed matching has no blocking pair. -/\ndef MertensRangeTwo.hasStableMatching {n : ℕ} (p : MertensRangeTwo.Profile n) : Prop :=\n  ∃ m : MertensRangeTwo.Matching n,\n    (∀ i, m.val i = i ∨ MertensRangeTwo.adjacent n i (m.val i)) ∧\n    ∀ i j, ¬ (MertensRangeTwo.adjacent n i j ∧ m.val i ≠ j ∧\n      MertensRangeTwo.rank p i j < MertensRangeTwo.rank p i (m.val i) ∧\n      MertensRangeTwo.rank p j i < MertensRangeTwo.rank p j (m.val j))\n\n/-- Under the uniform law on profiles, count each successful profile once. -/\nnoncomputable def MertensRangeTwo.solutionProbability (n : ℕ) : ℝ := by\n  classical\n  exact (Fintype.card {p : MertensRangeTwo.Profile n // MertensRangeTwo.hasStableMatching p} : ℝ) /\n    Fintype.card (MertensRangeTwo.Profile n)\n\n/-- Mertens, arXiv:cond-mat/0509221v2, Conjecture 3 for a cycle with range two. -/\ndef wishpool_target_prop : Prop :=\n  ∃ q c C : ℝ, 0 < q ∧ q < 1 ∧ 0 < c ∧ 0 < C ∧\n    ∀ n : ℕ, 2 ≤ n →\n      c * q ^ (n + 5) ≤ MertensRangeTwo.solutionProbability n ∧\n      MertensRangeTwo.solutionProbability n ≤ C * q ^ (n + 5)\n",
+    "state": "preparing",
+    "target_digest": "6fc2156238a5b1bca087a960ad4eb44596c444a5859e910f7bdb0fff0d603c06"
+  },
+  "target_id": "proposition"
+}

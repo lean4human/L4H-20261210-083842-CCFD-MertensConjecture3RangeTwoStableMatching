@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At size five every two distinct vertices are adjacent, and the cyclic addition includes edges crossing the last and first labels.",
+      "clause": "periodic_graph",
+      "conclusion": "The graph joins two vertices precisely when one is reached from the other by either sign of a displacement of one or two.",
+      "definitions": "The two positive residues and their two negatives implement the one dimensional periodic neighbourhood of range two.",
+      "dependencies": "Mathlib supplies addition in the finite cyclic vertex type and the four indices used to enumerate the offsets.",
+      "hypotheses": "From five vertices onward the four offsets are distinct and nonzero, so there are four different neighbours and no self edge.",
+      "nonvacuity": "At each size and from each starting vertex all four offsets reach actual distinct vertices in the finite type.",
+      "quantifiers": "At every model size the edge relation tests each pair of labelled vertices for one of four listed offsets.",
+      "scope_and_credit": "Section Three point Two, equations Ten through Twelve, and Figure Five give the periodic grid model and the one dimensional range two neighbourhood.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first model size of five and the first estimate size of seven both have four acceptable neighbours at each vertex.",
+      "clause": "independent_uniform_rankings",
+      "conclusion": "Uniform counting on the finite function space is the product of the uniform distributions at the individual vertices.",
+      "definitions": "A permutation assigns distinct ranks from zero through three to the four neighbours, ordered from best to worst.",
+      "dependencies": "The Mathlib function and permutation types, and the finite cardinality ratio, supply the joint uniform probability law.",
+      "hypotheses": "Offset uniqueness makes the correspondence between total rankings and permutations a bijection at every admissible size.",
+      "nonvacuity": "Giving each vertex the identity ranking produces a profile, and all other local choices occur as well.",
+      "quantifiers": "Each labelled vertex makes an independent uniform choice among all permutations of the four neighbour labels.",
+      "scope_and_credit": "Section Two uses strict preferences and the grid model randomizes neighbour order. Issue 7849 explicitly specifies uniform independent site rankings.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An odd number of vertices can have a matching because fixed points are available for vertices left single.",
+      "clause": "partial_matching",
+      "conclusion": "The involution and the adjacency condition together give a collection of disjoint acceptable edges with any remaining vertices single.",
+      "definitions": "Two cycles of the partner permutation represent reciprocal pairs, and fixed points represent vertices that remain single.",
+      "dependencies": "The matching subtype enforces the involution property and the local adjacency predicate restricts the allowed edges.",
+      "hypotheses": "Each nonfixed vertex has an acceptable partner, expressed by adjacency in the cyclic graph.",
+      "nonvacuity": "The identity partner permutation is an acceptable partial matching before the stability condition is applied.",
+      "quantifiers": "The success predicate requires at least one involution and checks the allowed partner condition at every vertex.",
+      "scope_and_credit": "Section Two defines matchings as disjoint acceptable edges and identifies uncovered vertices with fixed points on page four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two adjacent singles block. If just one endpoint is single, blocking depends on the matched endpoint preferring it to its current partner.",
+      "clause": "blocking_and_stability",
+      "conclusion": "The Lean negation rules out all acceptable unselected edges at which both strict comparisons hold.",
+      "definitions": "Lower ranks indicate stronger preferences. The rank of a vertex paired to itself is four, below every neighbour in its preference list.",
+      "dependencies": "The uniqueness of the offset identifies an acceptable rank. The involution and acceptability together supply the two relevant current assignments.",
+      "hypotheses": "Adjacency makes both candidate ranks valid, and involutivity makes the exclusion of assigned partners symmetric.",
+      "nonvacuity": "Consecutive partners who rank each other first give a stable matching with at most one single at every permitted size.",
+      "quantifiers": "Stability tests every vertex pair, and an unselected acceptable pair blocks only when both endpoints strictly prefer the change.",
+      "scope_and_credit": "Section Two on pages three and four treats both matched endpoints, one single and two singles, and puts being single last.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Multiple stable matchings do not change a profile's contribution. Cyclic rotations remain distinct whenever their labelled profiles differ.",
+      "clause": "probability_of_existence",
+      "conclusion": "The ratio is the probability of existence of at least one stable matching. A profile contributes one unit regardless of the number of witnesses.",
+      "definitions": "The successful subtype uses the predicate that a partial stable matching exists, and the denominator is the product of the ranking counts.",
+      "dependencies": "The Mathlib finite cardinality operations produce the two counts, and the division is performed in the real numbers.",
+      "hypotheses": "Independent uniform permutations give each complete labelled profile equal mass.",
+      "nonvacuity": "There are twenty four choices per labelled vertex and the resulting total is strictly positive.",
+      "quantifiers": "At a fixed size, the finite numerator counts profiles with an existential matching witness, while the denominator ranges over every profile.",
+      "scope_and_credit": "Mertens uses the probability that an instance admits a solution. The formal question and fixed source model explicitly implement profile counting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Parameter two gives seven vertices. Parameter three gives eight vertices. Both satisfy the threshold.",
+      "clause": "size_parameter_and_parity",
+      "conclusion": "Each cycle size of at least seven appears under the parameter shift, with the same constants and with the cycle size as exponent.",
+      "definitions": "The cycle has five more vertices than the Lean parameter and finite modular addition supplies the periodic boundaries.",
+      "dependencies": "Finite residue arithmetic provides cyclic indexing and the natural size shift converts the threshold in the manuscript.",
+      "hypotheses": "The model permits a natural parameter starting at zero. The bounds require a parameter of at least two.",
+      "nonvacuity": "Subtracting five from any required cycle size gives a natural parameter that satisfies the stated lower bound.",
+      "quantifiers": "The existential real constants occur outside the universal natural parameter, so one triple applies to both parities.",
+      "scope_and_credit": "The formal conjecture uses an eventual quantifier over both parities, and the frozen Trureturing result provides the explicit cutoff at seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An eventual Theta estimate extends to seven by decreasing the lower constant and increasing the upper constant across any missing finite prefix.",
+      "clause": "common_base_exponential_bound",
+      "conclusion": "The Lean inequalities assert that the lower scaled power is at most the probability and that the probability is at most the upper scaled power.",
+      "definitions": "The base is raised to the cycle size. The two positive factors scale its power below and above the solvability probability.",
+      "dependencies": "The statement uses the local real valued probability and natural exponents. The fixed GrowthTransfer theorem supplies the exact two inequalities.",
+      "hypotheses": "The base is strictly between zero and one, and both scale constants are strictly positive.",
+      "nonvacuity": "The prefix adjustment preserves positive constants since consecutive mutual first choices give positive probability at every finite size.",
+      "quantifiers": "Three real constants are chosen before the universal size quantifier. The exponential base is shared by both comparisons.",
+      "scope_and_credit": "Mertens's equation Fifteen is the parent conjecture. Issue 7849 asks its range two ring case. GrowthTransfer proves the frozen bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d44fdda388f2945af64839d16fe63c73f3834c2924359c49f5823eea9433b095",
+  "repository": "lean4human/L4H-20261210-083842-CCFD-MertensConjecture3RangeTwoStableMatching",
+  "reviewer_operation": "site-review-_5hMte50OOavBWAMqfR7PszWk7qPFO5drGvKbNaC8PA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target agree on cyclic adjacency, uniform strict rankings, acceptable partial matchings, blocking and stability, the event counted by the probability, the size parameter and both parities, and the common base bound. The periodic grid model and equation Fifteen in the second arXiv version of Mertens's paper give the source. Formal Conjectures issue 7849 and its fixed Lean encoding make the same range two ring assertion with an eventual quantifier. Positive success probability at every finite size allows the constants to cover the finite prefix from seven. The fixed GrowthTransfer result supplies a proof at that cutoff.",
+  "source_digest": "9ce293102c1b2ff48b41775a9767c7aa5bb35bb7ff88ed0a7db020d2448cafa7",
+  "target_id": "proposition"
+}
